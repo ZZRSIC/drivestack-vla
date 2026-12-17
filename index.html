@@ -3,16 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow,noarchive">
-    <meta name="googlebot" content="noindex,nofollow,noarchive">
     <meta name="referrer" content="no-referrer">
     <meta
       name="description"
-      content="Anonymous DriveStack-VLA project page for double-blind review."
+      content="DriveStack-VLA combines BEV DeepStack features and Render-Teacher Alignment for autonomous driving. Explore trajectory visualizations, results, and training."
     >
-    <title>DriveStack-VLA | Anonymous Project Page</title>
+    <title>DriveStack-VLA | Render-Teacher Alignment for BEV-Based DeepStack Vision-Language-Action Model</title>
     <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="static/css/site.css?v=reasoning-compact">
+    <link rel="stylesheet" href="static/css/site.css?v=public-authors">
   </head>
   <body>
     <main id="top">
@@ -21,162 +19,79 @@
           <p class="eyebrow">End-to-End Autonomous Driving</p>
           <h1 class="publication-title">DriveStack-VLA</h1>
           <p class="publication-subtitle">
-            Render-Teacher Alignment and Self-Critique for Vision-Language-Action Driving
+            Render-Teacher Alignment for BEV-Based DeepStack Vision-Language-Action Model
           </p>
-          <p class="publication-authors">Anonymous Authors</p>
+          <p class="publication-authors">
+            Jingke&nbsp;Wang, Zhenru&nbsp;Zhao, Shuangming&nbsp;Lei, Hao&nbsp;Su, Yuehao&nbsp;Huang,
+            Yijia&nbsp;Xie, Kai&nbsp;Tang, Guanglin&nbsp;Xu, AiXue&nbsp;Ye, Yukai&nbsp;Ma, Yong&nbsp;Liu
+          </p>
 
           <div class="link-block">
-            <a class="button is-dark" href="#overview">Overview</a>
+            <a class="button is-dark" href="https://arxiv.org/abs/2606.24051">Paper (arXiv)</a>
+            <a class="button is-dark" href="#abstract">Abstract</a>
+            <a class="button is-dark" href="#visual-evidence">Visual Evidence</a>
+            <a class="button is-dark" href="#more-results">More Results</a>
             <a class="button is-dark" href="#architecture">Architecture</a>
             <a class="button is-dark" href="#training">Training</a>
-            <a class="button is-dark" href="#visual-evidence">Visual Evidence</a>
-            <a class="button is-dark" href="#results">Results</a>
-            <a class="button is-dark" href="#reasoning">Candidate Reasoning</a>
           </div>
         </div>
       </section>
 
-      <section class="teaser-section">
-        <div class="container">
-          <figure class="publication-banner">
-            <img
-              src="static/images/training-pipeline.png?v=source-figs"
-              alt="Three-stage training pipeline of DriveStack-VLA"
-              width="2376"
-              height="1117"
-            >
-          </figure>
-          <p class="teaser-caption">
-            DriveStack-VLA trains a VLA driving policy in three stages: visual grounding through Render-Teacher
-            Alignment, reward-driven candidate generation, and lightweight self-critique for scoring and refinement.
-          </p>
-        </div>
-      </section>
-
-      <section id="overview" class="section">
-        <div class="container content-container">
-          <h2 class="section-title">What This Work Solves</h2>
-          <p class="lead">
-            VLA driving models inherit strong language and world knowledge from vision-language backbones, but they
-            still struggle with geometry-aware perception, sparse expert cues, and multimodal trajectory choice.
-            DriveStack-VLA addresses these issues by combining BEV geometry, render-based visual supervision, and
-            a self-critique module that can rank and refine sampled trajectories.
-          </p>
-
-          <div class="claim-grid">
-            <article class="claim-card">
-              <span class="tag">Geometry</span>
-              <h3>BEV DeepStack Injection</h3>
-              <p>
-                A top-down BEV branch is injected into the language-model decoder so action tokens receive explicit
-                geometric context in addition to front-view visual features.
-              </p>
-            </article>
-            <article class="claim-card">
-              <span class="tag">Alignment</span>
-              <h3>Render-Teacher Signals</h3>
-              <p>
-                Rasterized render views guide camera-token alignment and action-to-vision attention, encouraging the
-                policy to focus on drivable lanes, nearby vehicles, and safety-critical regions.
-              </p>
-            </article>
-            <article class="claim-card">
-              <span class="tag">Reasoning</span>
-              <h3>Score, Select, Refine</h3>
-              <p>
-                Instead of trusting a single decoded trajectory, the model samples candidates, scores them with a
-                compact critic, and applies residual refinement when confidence is insufficient.
-              </p>
-            </article>
+      <section id="abstract" class="section abstract-section">
+        <div class="container abstract-container">
+          <div class="abstract-heading">
+            <span class="section-kicker">Paper Summary</span>
+            <h2 class="section-title">Abstract</h2>
           </div>
-        </div>
-      </section>
 
-      <section id="architecture" class="section is-light">
-        <div class="container wide-container">
-          <h2 class="section-title">Architecture</h2>
-          <p class="section-intro">
-            The actor generates action tokens from camera, BEV, instruction, and ego-state inputs. The critic reuses
-            visual hidden states to rank candidate trajectories and conditionally refine the selected plan.
-          </p>
+          <div class="abstract-layout">
+            <div class="abstract-copy">
+              <p>
+                Vision-Language-Action driving models turn pretrained VLMs into trajectory planners that can use world
+                knowledge and follow language guidance. However, reliable autonomous driving requires
+                driving-oriented spatial intelligence: the policy must organize image semantics into metric geometry,
+                top-down scene structure, future motion, and safety-critical cues instead of relying only on
+                perspective image tokens and language priors.
+              </p>
+              <p>
+                DriveStack-VLA strengthens this spatial grounding across model, data, and trajectory-selection
+                bottlenecks. BEV DeepStack injection supplies top-down geometric priors to the LLM decoder,
+                Render-Teacher Alignment transfers planning-relevant attention from rasterized views to real images,
+                and lightweight scoring and refinement heads rank sampled futures and correct
+                low-confidence plans.
+              </p>
+            </div>
 
-          <figure class="figure-panel">
-            <img
-              src="static/images/method-architecture.png?v=source-figs"
-              alt="DriveStack-VLA actor-critic architecture"
-              width="2376"
-              height="1276"
-            >
-          </figure>
-
-          <div class="method-grid">
-            <article class="method-card">
-              <span class="tag">Actor</span>
-              <h3>Multilevel Visual Injection</h3>
-              <p>
-                Camera and BEV tokens are projected into the VLM decoder through a DeepStack-style pathway, allowing
-                multiple decoder blocks to access scene geometry while producing action-token sequences.
-              </p>
-            </article>
-            <article class="method-card">
-              <span class="tag">Critic</span>
-              <h3>Candidate Ranking</h3>
-              <p>
-                The scoring head uses the final visual hidden states and candidate trajectories to estimate trajectory
-                quality, enabling best-of-K selection without expensive text generation.
-              </p>
-            </article>
-            <article class="method-card">
-              <span class="tag">Refinement</span>
-              <h3>Residual Correction</h3>
-              <p>
-                When the top candidate falls below a confidence threshold, the refinement head predicts bounded
-                residuals to improve the trajectory while preserving decoder efficiency.
-              </p>
-            </article>
+            <aside class="abstract-highlights" aria-label="Key contributions">
+              <div class="highlight-row">
+                <span>01</span>
+                <div>
+                  <h3>BEV DeepStack Injection</h3>
+                  <p>Injects top-down BEV memory into the LLM decoder for metric, long-context geometric grounding.</p>
+                </div>
+              </div>
+              <div class="highlight-row">
+                <span>02</span>
+                <div>
+                  <h3>Render-Teacher Alignment</h3>
+                  <p>Aligns real and rasterized action-to-vision attention around lanes, agents, and traffic cues.</p>
+                </div>
+              </div>
+              <div class="highlight-row">
+                <span>03</span>
+                <div>
+                  <h3>Score-Guided Trajectory Selection</h3>
+                  <p>Ranks multimodal candidates and applies bounded residual refinement when confidence is low.</p>
+                </div>
+              </div>
+            </aside>
           </div>
-        </div>
-      </section>
 
-      <section id="training" class="section">
-        <div class="container content-container">
-          <h2 class="section-title">Three-Stage Training Recipe</h2>
-          <p class="section-intro">
-            The training pipeline separates visual grounding, reward alignment, and efficient inference-time
-            trajectory selection.
-          </p>
-
-          <div class="stage-stack">
-            <article class="stage-card">
-              <div class="stage-index">1</div>
-              <div>
-                <h3>Render-Teacher Alignment</h3>
-                <p>
-                  Stage 1 aligns real-camera perception with rasterized render-teacher signals through masked
-                  camera-token alignment and action-to-vision attention distillation.
-                </p>
-              </div>
-            </article>
-            <article class="stage-card">
-              <div class="stage-index">2</div>
-              <div>
-                <h3>Reward-Driven Candidate Generation</h3>
-                <p>
-                  Stage 2 applies GRPO-style fine-tuning with a joint reward: trajectory-space driving quality
-                  encourages safe proposals, while token-space format reward keeps outputs strictly decodable.
-                </p>
-              </div>
-            </article>
-            <article class="stage-card">
-              <div class="stage-index">3</div>
-              <div>
-                <h3>Self-Critique Heads</h3>
-                <p>
-                  Stage 3 freezes the actor and trains compact scoring and refinement heads, turning multimodal
-                  sampling into a fast score-select-refine process.
-                </p>
-              </div>
-            </article>
+          <div class="abstract-metrics" aria-label="Main results">
+            <div><span>91.6</span><p>PDMS on NAVSIMv1</p></div>
+            <div><span>91.0</span><p>EPDMS on NAVSIMv2</p></div>
+            <div><span>79.49</span><p>Bench2Drive driving score</p></div>
+            <div><span>56.36%</span><p>Bench2Drive success rate</p></div>
           </div>
         </div>
       </section>
@@ -185,9 +100,44 @@
         <div class="container wide-container">
           <h2 class="section-title">Visual Evidence</h2>
           <p class="section-intro">
-            These visualizations show the model improving both trajectory quality and visual focus, rather than only
-            reporting aggregate scores.
+            Animated rollout visualizations are shown first, followed by qualitative trajectory and attention figures
+            that connect the dynamic behavior to the paper figures.
           </p>
+
+          <div class="motion-grid" aria-label="Animated rollout visualizations">
+            <figure class="motion-card">
+              <img
+                src="static/images/candidate_01.webp?v=candidate-webp-640"
+                alt="Animated rollout visualization 1"
+                width="640"
+                height="512"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <figure class="motion-card">
+              <img
+                src="static/images/candidate_02.webp?v=candidate-webp-640"
+                alt="Animated rollout visualization 2"
+                width="640"
+                height="512"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <figure class="motion-card">
+              <img
+                src="static/images/candidate_03.webp?v=candidate-webp-640"
+                alt="Animated rollout visualization 3"
+                width="640"
+                height="512"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+          </div>
 
           <div class="visual-grid">
             <article class="visual-card visual-card-wide">
@@ -222,47 +172,13 @@
               </p>
             </article>
 
-            <article class="visual-card visual-card-wide">
-              <figure>
-                <img
-                  src="static/images/latency-tradeoff.png?v=source-figs"
-                  alt="Latency and PDMS trade-off for scoring and refinement"
-                  width="1800"
-                  height="1006"
-                >
-              </figure>
-              <h3>Small Candidate Sets Are Enough</h3>
-              <p>
-                Scoring plus refinement gives consistent gains while saturating early, reaching a practical operating
-                point with a small number of sampled candidates.
-              </p>
-            </article>
           </div>
         </div>
       </section>
 
-      <section id="results" class="section">
+      <section id="more-results" class="section">
         <div class="container wide-container">
-          <h2 class="section-title">Key Results</h2>
-          <div class="metric-row">
-            <div class="metric-card">
-              <span>91.6</span>
-              <p>PDMS on NAVSIMv1</p>
-            </div>
-            <div class="metric-card">
-              <span>91.0</span>
-              <p>EPDMS on NAVSIMv2</p>
-            </div>
-            <div class="metric-card">
-              <span>79.49</span>
-              <p>Bench2Drive driving score</p>
-            </div>
-            <div class="metric-card">
-              <span>56.36%</span>
-              <p>Bench2Drive success rate</p>
-            </div>
-          </div>
-
+          <h2 class="section-title">More Results</h2>
           <div class="table-panel">
             <h3>Navhard Benchmark</h3>
             <table>
@@ -340,7 +256,7 @@
                 </thead>
                 <tbody>
                   <tr><td>AutoVLA</td><td>0.40</td><td>0.20</td></tr>
-                  <tr><td>DriveStack-VLA w/o Self-Critic</td><td>0.35</td><td>0.11</td></tr>
+                  <tr><td>DriveStack-VLA w/o Score Head</td><td>0.35</td><td>0.11</td></tr>
                   <tr class="ours"><td>DriveStack-VLA</td><td>0.34</td><td>0.07</td></tr>
                 </tbody>
               </table>
@@ -349,65 +265,105 @@
         </div>
       </section>
 
-      <section id="reasoning" class="section is-light">
-        <div class="container wide-container reasoning-container">
-          <h2 class="section-title">Candidate Reasoning Visualizations</h2>
+      <section id="architecture" class="section is-light">
+        <div class="container wide-container">
+          <h2 class="section-title">Architecture</h2>
           <p class="section-intro">
-            Each scene shows how the method samples multiple trajectories, identifies the best candidate, and
-            optionally refines the plan. Orange marks the final selected trajectory, gray marks alternatives, green is
-            ground truth, and blue marks the refinement source.
+            The actor generates action tokens from camera, BEV, instruction, and ego-state inputs. The score head
+            reuses visual hidden states to rank candidate trajectories and conditionally refine the selected plan.
           </p>
 
-          <div class="trajectory-gallery">
-            <article class="trajectory-card">
-              <figure>
-                <img
-                  src="static/images/trajectory-straight.png?v=source-figs"
-                  alt="Candidate trajectory reasoning for a straight-driving scenario"
-                  width="2097"
-                  height="3334"
-                >
-              </figure>
-              <h3>Go Straight</h3>
-              <p>Candidate ranking keeps the selected plan centered and consistent with future motion.</p>
+          <figure class="figure-panel">
+            <img
+              src="static/images/method-architecture.png?v=source-figs"
+              alt="DriveStack-VLA actor-score architecture"
+              width="2376"
+              height="1276"
+            >
+          </figure>
+
+          <div class="method-grid">
+            <article class="method-card">
+              <span class="tag">Actor</span>
+              <h3>Multilevel Visual Injection</h3>
+              <p>
+                Camera and BEV tokens are projected into the VLM decoder through a DeepStack-style pathway, allowing
+                multiple decoder blocks to access scene geometry while producing action-token sequences.
+              </p>
             </article>
-            <article class="trajectory-card">
-              <figure>
-                <img
-                  src="static/images/trajectory-left.png?v=source-figs"
-                  alt="Candidate trajectory reasoning for a left-turn scenario"
-                  width="2097"
-                  height="3334"
-                >
-              </figure>
-              <h3>Turn Left</h3>
-              <p>The critic separates unsafe or off-route samples from the final lane-following turn.</p>
+            <article class="method-card">
+              <span class="tag">Score</span>
+              <h3>Candidate Ranking</h3>
+              <p>
+                The scoring head uses the final visual hidden states and candidate trajectories to estimate trajectory
+                quality, enabling best-of-K selection without expensive text generation.
+              </p>
             </article>
-            <article class="trajectory-card">
-              <figure>
-                <img
-                  src="static/images/trajectory-right.png?v=source-figs"
-                  alt="Candidate trajectory reasoning for a right-turn scenario"
-                  width="2097"
-                  height="3334"
-                >
-              </figure>
-              <h3>Turn Right</h3>
-              <p>Refinement improves the chosen sample in dense intersections while preserving feasible geometry.</p>
+            <article class="method-card">
+              <span class="tag">Refinement</span>
+              <h3>Residual Correction</h3>
+              <p>
+                When the top candidate falls below a confidence threshold, the refinement head predicts bounded
+                residuals to improve the trajectory while preserving decoder efficiency.
+              </p>
             </article>
           </div>
         </div>
       </section>
-    </main>
 
-    <footer class="footer">
-      <div class="container">
-        <p>
-          Prepared for double-blind review. No author names, affiliations, or non-anonymous repository links
-          are shown.
-        </p>
-      </div>
-    </footer>
+      <section id="training" class="section">
+        <div class="container wide-container">
+          <h2 class="section-title">Three-Stage Training Recipe</h2>
+          <p class="section-intro">
+            The training pipeline separates visual grounding, reward alignment, and efficient inference-time
+            trajectory selection.
+          </p>
+
+          <figure class="publication-banner training-banner">
+            <img
+              src="static/images/training-pipeline.png?v=source-figs"
+              alt="Three-stage training pipeline of DriveStack-VLA"
+              width="2376"
+              height="1117"
+            >
+          </figure>
+
+          <div class="stage-stack">
+            <article class="stage-card">
+              <div class="stage-index">1</div>
+              <div>
+                <h3>Render-Teacher Alignment</h3>
+                <p>
+                  Stage 1 aligns real-camera perception with rasterized render-teacher signals through masked
+                  camera-token alignment and action-to-vision attention distillation.
+                </p>
+              </div>
+            </article>
+            <article class="stage-card">
+              <div class="stage-index">2</div>
+              <div>
+                <h3>Reward-Driven Candidate Generation</h3>
+                <p>
+                  Stage 2 applies GRPO-style fine-tuning with a joint reward: trajectory-space driving quality
+                  encourages safe proposals, while token-space format reward keeps outputs strictly decodable.
+                </p>
+              </div>
+            </article>
+            <article class="stage-card">
+              <div class="stage-index">3</div>
+              <div>
+                <h3>Self-Critique Heads</h3>
+                <p>
+                  Stage 3 freezes the actor and trains compact scoring and refinement heads, turning multimodal
+                  sampling into a fast score-select-refine process.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
 
     <script src="static/js/site.js"></script>
   </body>
